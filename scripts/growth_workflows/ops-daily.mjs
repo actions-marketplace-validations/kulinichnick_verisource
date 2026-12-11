@@ -80,43 +80,61 @@ function describeTopTechnicalGap(summary) {
   if (!bots.PerplexityBot) blockedList.push('PerplexityBot');
   if (!bots.ClaudeBot) blockedList.push('ClaudeBot');
 
-  if (bots.waf_blocked || blockedList.length > 0) {
-    const label =
-      blockedList.length > 0 ? blockedList.join(', ') : 'Edge WAF HTTP 403';
-    return `AI search crawlers (${label}) restricted on root crawl`;
+  const isConfirmedRobotsBlock = bots.waf_block_reason === 'robots_disallow';
+  if (isConfirmedRobotsBlock && blockedList.length > 0) {
+    return `robots.txt Disallow rule blocking ${blockedList.join(', ')} on root crawl`;
   }
 
+  const isCloudEdgeChallenge =
+    bots.waf_block_reason === 'cloud_ip_challenge' ||
+    bots.waf_block_reason === 'unverified_ip_bot_challenge' ||
+    (bots.waf_blocked && !isConfirmedRobotsBlock);
+
   const pillars = countJsonLdPillars(summary);
-  if (summary.llmsTxtStatus === 'missing' && summary.agentsMdStatus === 'missing') {
-    return `Missing /llms.txt + /agents.md (${pillars}/3 JSON-LD pillars live)`;
+  if (isCloudEdgeChallenge) {
+    return `Edge bot-verification HTTP 403 challenge on unverified cloud IPs (${pillars}/3 JSON-LD pillars detected)`;
   }
-  if (summary.agentsMdStatus === 'missing') {
-    return `Missing /agents.md verification rulebook (${pillars}/3 JSON-LD pillars live)`;
-  }
-  if (summary.agentsMdStatus === 'default_boilerplate') {
-    return `Generic boilerplate /agents.md (${pillars}/3 JSON-LD pillars live)`;
+  if (summary.crawlerReadability?.status === 'csr_js_trap') {
+    const words = summary.crawlerReadability?.visibleWordCount ?? 0;
+    return `Client-side JS trap (${words} non-JS words visible to GPTBot & PerplexityBot; ${pillars}/3 JSON-LD pillars)`;
   }
   if (pillars < 3) {
-    const missing = [];
-    if (!summary.jsonLdReadiness?.hasEntityIdentity) missing.push('Entity');
-    if (!summary.jsonLdReadiness?.hasFaqPage) missing.push('FAQPage');
-    if (!summary.jsonLdReadiness?.hasOfferOrPricing) missing.push('Offer');
-    return `Missing ${missing.join(' + ')} JSON-LD schema (${pillars}/3 pillars)`;
+    const missingArr = Array.isArray(summary.jsonLdReadiness?.missingAiGraphPillars)
+      ? summary.jsonLdReadiness.missingAiGraphPillars.map((p) =>
+          p === 'entity_identity' ? 'Entity' : p === 'faq_page' ? 'FAQPage' : 'Offer'
+        )
+      : [];
+    const missingLabel =
+      missingArr.length > 0 ? missingArr.join(' + ') : 'Entity + FAQPage + Offer';
+    return `Missing ${missingLabel} JSON-LD schema (${pillars}/3 commercial pillars live)`;
   }
-  return `Baseline ${summary.visibilityScore}/100 readiness; unmonitored vs.-competitor prompts`;
+  if (summary.isShopify && summary.agentsMdStatus === 'default_boilerplate') {
+    return `Shopify storefront serves stock boilerplate /agents.md without verified shipping or return policies`;
+  }
+  if (summary.llmsTxtStatus === 'missing') {
+    return `3/3 JSON-LD pillars live; missing /llms.txt summary & vs.-competitor comparison pages`;
+  }
+  return `Baseline ${summary.visibilityScore}/100 readiness; unmonitored vs.-competitor citation share`;
 }
 
 function buildScorecardHeadline(brandName, domain, summary) {
+  const isConfirmedRobotsBlock =
+    summary.robotsAiBotStatus.waf_block_reason === 'robots_disallow';
+  const isCloudEdgeChallenge =
+    summary.robotsAiBotStatus.waf_block_reason === 'cloud_ip_challenge' ||
+    summary.robotsAiBotStatus.waf_block_reason === 'unverified_ip_bot_challenge' ||
+    (summary.robotsAiBotStatus.waf_blocked && !isConfirmedRobotsBlock);
   const botsOk =
-    summary.robotsAiBotStatus.GPTBot &&
-    summary.robotsAiBotStatus.PerplexityBot &&
-    !summary.robotsAiBotStatus.waf_blocked;
+    !isConfirmedRobotsBlock &&
+    (summary.robotsAiBotStatus.GPTBot || isCloudEdgeChallenge);
   const pillars = countJsonLdPillars(summary);
   const words = summary.crawlerReadability?.visibleWordCount ?? 0;
 
-  const firstSentence = botsOk
-    ? `${brandName} allows GPTBot and PerplexityBot (HTTP 200) with ${words.toLocaleString('en-US')} server-rendered words on ${domain}.`
-    : `${domain} restricts GPTBot, OAI-SearchBot, or PerplexityBot via robots.txt or HTTP 403 edge WAF rules.`;
+  const firstSentence = isCloudEdgeChallenge
+    ? `${brandName} permits AI search crawlers in robots.txt while serving an edge bot-verification interstitial to unverified cloud IPs on ${domain}.`
+    : botsOk
+      ? `${brandName} permits AI search crawlers in robots.txt with ${words.toLocaleString('en-US')} server-rendered words on ${domain}.`
+      : `${domain} restricts GPTBot, OAI-SearchBot, or PerplexityBot via explicit robots.txt Disallow rules.`;
 
   const missingParts = [];
   if (summary.llmsTxtStatus !== 'present') missingParts.push('/llms.txt');
@@ -148,9 +166,9 @@ function buildThreeSentenceAgencyNote({
     ? `I staged a deal-ready client brief (${auditBriefUrl}) plus a live white-label sandbox (${sandboxUrl})`
     : `I loaded ${clientDomain} into a white-label client preview (${sandboxUrl})`;
   const draft = [
-    `Spotted ${clientDomain} in ${agencyName}'s public client work and ran a live HTTP & AI search check: ${topGap}.`,
-    `${briefClause} so your team can test your own agency logo and booking link on the 1-click JSON-LD, /llms.txt, /agents.md, and Hosted Brand /mcp + Chrome WebMCP server bundle.`,
-    `Zero call needed — feel free to use the audit in your next client review or spin up 15 client domains under ${agencyName}'s brand.`,
+    `Spotted ${clientDomain} in ${agencyName}'s public client work and ran a live AI search & HTTP readiness check: ${topGap}.`,
+    `${briefClause} so your team can test your own agency logo and booking link on rival Share-of-Voice tracking, vs.-competitor comparison page prompts, and 1-click JSON-LD + SSR fixes.`,
+    `Zero call needed — feel free to use the scorecard in your next client review or spin up 15 client domains under ${agencyName}'s brand.`,
   ].join(' ');
   return enforceQualityGate95(draft);
 }
@@ -222,7 +240,13 @@ async function mintLiveSupabaseBriefIfConfigured(hostname) {
 async function safeProbeDomain(rawDomain) {
   const normalized = normalizePublicDomain(rawDomain);
   try {
-    return await runDomainReadinessScan(normalized.origin);
+    return await runDomainReadinessScan(normalized.origin, {
+      PROVIDER_MODE: process.env.PROVIDER_MODE ?? 'live',
+      GEMINI_API_KEY: process.env.GEMINI_API_KEY,
+      OPENAI_API_KEY: process.env.OPENAI_API_KEY,
+      PERPLEXITY_API_KEY: process.env.PERPLEXITY_API_KEY,
+      FIRECRAWL_API_KEY: process.env.FIRECRAWL_API_KEY,
+    });
   } catch {
     const cleanBrand = normalized.hostname
       .split('.')[0]
@@ -562,7 +586,7 @@ async function dispatchFounderOutreachViaResend({
 }) {
   const apiKey = (process.env.RESEND_API_KEY ?? '').trim();
   const replyTo = (
-    process.env.OUTBOUND_REPLY_TO_EMAIL ?? 'kulinichnick@gmail.com'
+    process.env.OUTBOUND_REPLY_TO_EMAIL ?? 'verisourcedev@gmail.com'
   ).trim();
 
   if (apiKey && apiKey.startsWith('re_')) {
@@ -717,6 +741,8 @@ async function main() {
       const firstName = agency.contactName.split(/\s+/)[0];
       const pillars = countJsonLdPillars(summary);
       const primaryShareUrl = mintedBrief?.briefUrl ?? sandboxUrl;
+      const consistentScore =
+        mintedBrief?.visibilityScore ?? summary.visibilityScore;
       const agentsLabel =
         summary.agentsMdStatus === 'custom_enriched'
           ? 'verified'
@@ -724,7 +750,9 @@ async function main() {
             ? 'boilerplate'
             : 'missing';
       const linkedinDm = enforceQualityGate95(
-        `Hi ${firstName} — checked ${summary.hostname} (${pillars}/3 JSON-LD, /agents.md ${agentsLabel}). White-label brief: ${primaryShareUrl}`
+        summary.isShopify
+          ? `Hi ${firstName} — checked ${summary.hostname} (${pillars}/3 JSON-LD pillars, ${consistentScore}/100 Shopify AI readiness). White-label brief: ${primaryShareUrl}`
+          : `Hi ${firstName} — checked ${summary.hostname} (${pillars}/3 commercial JSON-LD pillars, ${consistentScore}/100 AI visibility). White-label brief: ${primaryShareUrl}`
       ).content;
 
       if (!dryRun) {
@@ -813,7 +841,7 @@ async function main() {
       }
 
       console.log(
-        `  ✔ ${agency.agencyName} -> client ${summary.hostname} (${summary.visibilityScore}/100) | Quality ${enforcedNote.score}/10${
+        `  ✔ ${agency.agencyName} -> client ${summary.hostname} (${consistentScore}/100) | Quality ${enforcedNote.score}/10${
           emailDispatch.sent
             ? ` | Verified (${agency.publicContactChannel} · MX ${agency.emailVerification?.mxExchange}) -> Sent (${emailDispatch.id})`
             : emailDispatch.reason
@@ -825,7 +853,7 @@ async function main() {
       return {
         ...agency,
         clientHostname: summary.hostname,
-        readinessScore: summary.visibilityScore,
+        readinessScore: consistentScore,
         topGap,
         sandboxUrl,
         threeSentenceEmail: enforcedNote.content,
@@ -889,8 +917,9 @@ async function main() {
         summary.detectedPlatform ??
         (summary.isShopify ? 'shopify' : 'nextjs_custom');
       const platformMeta = getWebsitePlatformMeta(platformId);
+      const cleanBrandName = (entry.brandName ?? '').trim() || summary.brandName;
       const headline = buildScorecardHeadline(
-        summary.brandName,
+        cleanBrandName,
         summary.hostname,
         summary
       );
@@ -907,7 +936,7 @@ async function main() {
 
       return {
         domain: summary.hostname,
-        brandName: summary.brandName,
+        brandName: cleanBrandName,
         vertical: entry.vertical ?? summary.industryVertical ?? 'general_b2b',
         detectedPlatform: platformId,
         detectedPlatformLabel: platformMeta.displayName,

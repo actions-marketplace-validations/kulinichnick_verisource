@@ -1167,6 +1167,90 @@ const RAW_CURATED_MATCHUPS: ReadonlyArray<Omit<CuratedMatchupSpec, 'slug'>> = [
     angle:
       'Connected fleet operations /llms.txt documentation feed vs. entity JSON-LD coverage.',
   },
+  {
+    cohort: 'PROPERTY MANAGEMENT & REAL ESTATE SAAS',
+    domainA: 'appfolio.com',
+    domainB: 'buildium.com',
+    angle:
+      'Enterprise property management Next.js SSR and JSON-LD schema vs. WordPress SMB landlord readiness.',
+  },
+  {
+    cohort: 'PROPERTY MANAGEMENT & REAL ESTATE SAAS',
+    domainA: 'appfolio.com',
+    domainB: 'entrata.com',
+    angle:
+      'Multifamily property OS AI crawler access, server-rendered copy density, and 3-pillar JSON-LD.',
+  },
+  {
+    cohort: 'LEGAL PRACTICE MANAGEMENT SAAS',
+    domainA: 'mycase.com',
+    domainB: 'clio.com',
+    angle:
+      'Law firm practice management GPTBot and PerplexityBot HTTP crawlability vs. commercial JSON-LD schema.',
+  },
+  {
+    cohort: 'LEGAL PRACTICE MANAGEMENT SAAS',
+    domainA: 'mycase.com',
+    domainB: 'practicepanther.com',
+    angle:
+      'Next.js vs. WordPress legal billing and case management schema.org coverage in AI search.',
+  },
+  {
+    cohort: 'SALON, MEDSPA & WELLNESS COMMERCE SAAS',
+    domainA: 'zenoti.com',
+    domainB: 'boulevard.io',
+    angle:
+      'Enterprise medspa and salon booking platform JSON-LD pillars, /llms.txt feeds, and bot readiness.',
+  },
+  {
+    cohort: 'SALON, MEDSPA & WELLNESS COMMERCE SAAS',
+    domainA: 'mindbodyonline.com',
+    domainB: 'vagaro.com',
+    angle:
+      'Fitness and studio booking market leader SSR copy extraction vs. Webflow AI crawler readiness.',
+  },
+  {
+    cohort: 'BEHAVIORAL HEALTH & THERAPY EHR SAAS',
+    domainA: 'simplepractice.com',
+    domainB: 'therapynotes.com',
+    angle:
+      'Server-rendered outpatient EHR copy (993 words) vs. client-side JS shell (5 non-JS words) visible to AI crawlers.',
+  },
+  {
+    cohort: 'PRACTICE MANAGEMENT & TELEHEALTH SAAS',
+    domainA: 'simplepractice.com',
+    domainB: 'jane.app',
+    angle:
+      'Custom Next.js behavioral health SSR vs. WordPress Entity JSON-LD readiness for clinic operators.',
+  },
+  {
+    cohort: 'DENTAL PRACTICE MANAGEMENT SAAS',
+    domainA: 'curvehero.com',
+    domainB: 'dentrix.com',
+    angle:
+      'Full 3-pillar commercial JSON-LD graph (Entity + FAQPage + Offer) vs. missing schema pillars in dental EHR.',
+  },
+  {
+    cohort: 'DENTAL & PATIENT ENGAGEMENT SAAS',
+    domainA: 'curvehero.com',
+    domainB: 'getweave.com',
+    angle:
+      'Complete 3/3 dental JSON-LD readiness vs. patient communication Entity-only schema coverage.',
+  },
+  {
+    cohort: 'CHILDCARE & EARLY EDUCATION SAAS',
+    domainA: 'procareconnect.com',
+    domainB: 'brightwheel.com',
+    angle:
+      'WordPress /llms.txt + 2/3 JSON-LD pillars (+20 pt lead) vs. thin root text and missing retrieval files.',
+  },
+  {
+    cohort: 'HEALTHCARE EHR & CARE PLATFORM SAAS',
+    domainA: 'pointclickcare.com',
+    domainB: 'simplepractice.com',
+    angle:
+      'Post-acute care /llms.txt + 2,345 SSR words vs. outpatient practice management /llms.txt and schema gaps.',
+  },
 ];
 
 export interface ResolvedPublishedMatchup extends CuratedMatchupSpec {

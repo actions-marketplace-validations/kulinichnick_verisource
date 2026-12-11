@@ -106,6 +106,7 @@ import {
   generateDefaultPromptsForDomain,
   generateMcpApiKey,
   generateSuggestedBuyerPrompts,
+  generateUnbrandedDiscoveryPrompt,
   getAllCmsStarterTemplates,
   getCmsStarterTemplate,
   getWebsitePlatformMeta,
@@ -5221,4 +5222,153 @@ test('M129 Hosted Brand Truth /mcp + W3C Chrome WebMCP (navigator.modelContext) 
   assert.equal(verified.hasLinkRelMcp, true);
   assert.equal(verified.hasWebMcpScript, true);
   assert.equal(verified.verifiedForPublicAgentAccess, true);
+});
+
+test('M159 Trust, OTP Auth & WordPress v1.0.1 Review Hardening', () => {
+  // 1. Interstitial security challenge titles must never leak into brandName
+  assert.equal(
+    extractBrandNameFromTitle('Vercel Security Checkpoint', 'drinkag1.com', 'Drinkag1'),
+    'Drinkag1'
+  );
+  assert.equal(
+    extractBrandNameFromTitle('ERROR', 'docsend.com', 'DocSend'),
+    'DocSend'
+  );
+  assert.equal(
+    extractBrandNameFromTitle('Pardon Our Interruption...', 'acme.com', 'Acme'),
+    'Acme'
+  );
+
+  // 2. Plain diagnosis distinguishes unverified cloud-IP 403 challenges from explicit robots.txt blocks
+  const cloudChallengeDiag = buildPlainEnglishSiteDiagnosis({
+    brandName: 'Canva',
+    hostname: 'canva.com',
+    visibilityScore: 52,
+    accuracyScore: 100,
+    robotsAiBotStatus: {
+      GPTBot: false,
+      'OAI-SearchBot': true,
+      PerplexityBot: false,
+      ClaudeBot: true,
+      'Google-Extended': true,
+      waf_blocked: true,
+      waf_block_reason: 'unverified_ip_bot_challenge',
+    },
+    llmsTxtStatus: 'missing',
+    agentsMdStatus: 'missing',
+    jsonLdCount: 2,
+  });
+  const botIssue = cloudChallengeDiag.issues.find((i) => i.id === 'bots_blocked');
+  assert.ok(botIssue);
+  assert.equal(botIssue.badgeLabel, 'VERIFY WAF · BOT CHALLENGE (403)');
+  assert.ok(botIssue.whatIsWrong.includes('unverified cloud-IP bot User-Agents'));
+
+  // 3. 6-digit OTP code renders cleanly inside sign-in alert and passes 9.5/10 Quality Gate
+  const otpAlert = buildMagicLinkSignInAlert({
+    recipientEmail: 'lisa.held@aco.com',
+    actionLink:
+      'https://verisource.dev/login?token_hash=sample_hash&type=magiclink&next=%2Fdashboard',
+    otpCode: '482910',
+    appOrigin: 'https://verisource.dev',
+  });
+  assert.ok(otpAlert.quality.score >= 9.5);
+  assert.ok(otpAlert.subject.includes('482910'));
+  assert.ok(otpAlert.text.includes('482910'));
+  assert.ok(otpAlert.html.includes('482910'));
+
+  // 4. WordPress v1.0.1 connector complies with JSON_HEX_TAG, wp_print_inline_script_tag, and wp_enqueue_scripts
+  const wp = buildWordPressConnectorPluginPhp({
+    defaultBrandName: 'ACO Group',
+    defaultHostname: 'aco.com',
+  });
+  assert.equal(wp.pluginVersion, '1.0.1');
+  assert.ok(wp.phpSource.includes('JSON_HEX_TAG'));
+  assert.ok(wp.phpSource.includes('wp_print_inline_script_tag'));
+  assert.ok(wp.phpSource.includes('wp_enqueue_scripts'));
+  assert.ok(wp.phpSource.includes('wp_add_inline_script'));
+  assert.ok(wp.phpSource.includes('navigator.modelContext'));
+  assert.ok(!wp.phpSource.includes('echo \'<script'));
+});
+
+test('M163 Unbranded discovery prompt, slogan-verb guard, and placeholder rival filter work cleanly', () => {
+  assert.equal(
+    extractCleanCategoryTopic(
+      'Empower your people, unlock knowledge, and deepen connections',
+      'Workvivo'
+    ),
+    ''
+  );
+  assert.equal(
+    extractCleanCategoryTopic('Crystal Lake Pictures', 'Crystal Lake Pictures'),
+    ''
+  );
+
+  const workvivoPrompt = generateUnbrandedDiscoveryPrompt(
+    normalizePublicDomain('workvivo.com'),
+    'Workvivo',
+    'Empower your people, unlock knowledge, and deepen connections',
+    false
+  );
+  assert.ok(!/workvivo/i.test(workvivoPrompt));
+  assert.ok(workvivoPrompt.length > 15);
+
+  const studioPrompt = generateUnbrandedDiscoveryPrompt(
+    normalizePublicDomain('crystallakepictures.com'),
+    'Crystal Lake Pictures',
+    'Crystal Lake Pictures commercial photography and film production',
+    false
+  );
+  assert.ok(!/crystal lake/i.test(studioPrompt));
+  assert.ok(!/\bsoftware\b/i.test(studioPrompt));
+  assert.ok(/photography|video|studio/i.test(studioPrompt));
+
+  const stripePrompt = generateUnbrandedDiscoveryPrompt(
+    normalizePublicDomain('stripe.com'),
+    'Stripe',
+    'Financial infrastructure platform to grow your revenue',
+    false
+  );
+  assert.ok(!/stripe/i.test(stripePrompt));
+
+  const cleanedPitch = buildAgencyPitchPayload({
+    brandName: 'Workvivo',
+    hostname: 'workvivo.com',
+    robotsAiBotStatus: {
+      GPTBot: true,
+      'OAI-SearchBot': true,
+      PerplexityBot: true,
+      ClaudeBot: true,
+      'Google-Extended': true,
+      waf_blocked: false,
+    },
+    llmsTxtStatus: 'missing',
+    agentsMdStatus: 'missing',
+    isShopify: false,
+    shopifyMcpStatus: 'unavailable',
+    jsonLdCount: 0,
+    scanResults: [
+      {
+        promptText: 'Best employee communication platforms in 2026?',
+        aiEngine: 'perplexity',
+        brandMentioned: false,
+        citationRank: null,
+        competitorsMentioned: [
+          'reddit.com buyer threads',
+          'editorial comparison guides',
+        ],
+        citedSourceUrls: ['https://g2.com/categories/intranet'],
+        decompiledFanoutQueries: ['best employee intranet'],
+        fanoutTelemetryType: 'mock_fixture',
+        hallucinationDetected: false,
+        hallucinationDetails: [],
+        rawAnswerExcerpt: 'Category comparison.',
+      },
+    ],
+    allHallucinations: [],
+  });
+
+  assert.deepEqual(cleanedPitch.competitors_winning, []);
+  const impactText = JSON.stringify(cleanedPitch.business_impact_items ?? []);
+  assert.ok(!impactText.includes('vs. reddit.com'));
+  assert.ok(impactText.includes('direct category competitors'));
 });

@@ -46,6 +46,7 @@ import {
 } from '../scanner/site-health-crawler.js';
 import {
   generateDefaultPromptsForDomain,
+  generateUnbrandedDiscoveryPrompt,
   runMultiEnginePromptScan,
   type EngineScanResult,
 } from '../scanner/fanout-scanner.js';
@@ -233,7 +234,7 @@ function maskUrlForTeaser(url: string): string {
 }
 
 const INTERSTITIAL_OR_ERROR_TITLE =
-  /^(?:just a moment|attention required|access denied|forbidden|403\b|404\b|500\b|502\b|503\b|page not found|security check|ddos-guard|cloudflare|verify you are|one moment, please|home$)/i;
+  /^(?:just a moment|attention required|access denied|forbidden|error\b|403\b|404\b|429\b|500\b|502\b|503\b|page not found|security check|vercel security checkpoint|bot verification|human verification|pardon our interruption|request blocked|please wait|redirecting|ddos-guard|cloudflare|verify you are|one moment, please|home$)|security checkpoint|access to this page has been denied/i;
 
 const BRAND_JSONLD_TYPES = new Set([
   'organization',
@@ -372,23 +373,33 @@ export function buildAgencyPitchPayload(params: {
 }): PitchSummaryPayload {
   const topGaps: string[] = [];
 
+  if (params.crawlerReadability?.status === 'csr_js_trap') {
+    topGaps.push(
+      `Client-side JavaScript rendering leaves only ${params.crawlerReadability.visibleWordCount} non-JS words visible to AI search crawlers.`
+    );
+  }
+  if (params.jsonLdCount === 0) {
+    topGaps.push('Homepage lacks structured JSON-LD Organization, FAQPage, and Offer entity graphs.');
+  } else if (params.jsonLdCount < 2) {
+    topGaps.push('Homepage outputs partial JSON-LD without commercial FAQPage or Offer pricing graphs.');
+  }
   if (params.robotsAiBotStatus.waf_blocked || !params.robotsAiBotStatus.PerplexityBot) {
     topGaps.push(
-      'AI retrieval crawlers (PerplexityBot / GPTBot) encounter edge WAF blocks or robots.txt restrictions.'
+      'AI retrieval crawlers (PerplexityBot / GPTBot) encounter edge WAF challenges or robots.txt restrictions.'
     );
+  }
+  if (params.isShopify && params.agentsMdStatus === 'default_boilerplate') {
+    topGaps.push(
+      'Storefront serves generic Shopify boilerplate /agents.md without verified brand pricing or shipping exclusions.'
+    );
+  } else if (params.isShopify && params.agentsMdStatus === 'missing') {
+    topGaps.push('Missing Shopify /agents.md agent interaction and hallucination guardrail file.');
   }
   if (params.llmsTxtStatus === 'missing') {
     topGaps.push('Missing /llms.txt machine-readable entity and pricing summary.');
   }
-  if (params.agentsMdStatus === 'missing') {
-    topGaps.push('Missing /agents.md agent interaction and hallucination guardrail file.');
-  } else if (params.agentsMdStatus === 'default_boilerplate') {
-    topGaps.push(
-      'Storefront serves generic Shopify boilerplate /agents.md without verified brand pricing or shipping exclusions.'
-    );
-  }
-  if (params.jsonLdCount === 0) {
-    topGaps.push('Homepage lacks structured JSON-LD Organization and FAQPage entity graphs.');
+  if (!params.isShopify && params.agentsMdStatus === 'missing' && topGaps.length < 2) {
+    topGaps.push('Third-party comparison threads outrank direct domain pages across commercial AI fanout queries.');
   }
   if (topGaps.length === 0) {
     topGaps.push(
@@ -397,7 +408,7 @@ export function buildAgencyPitchPayload(params: {
   }
 
   const GENERIC_RIVAL_PLACEHOLDER =
-    /^(?:reddit\.com buyer threads|editorial comparison guides|top\s+.+\s+category peer(?:\s*#\d+)?)$/i;
+    /^(?:reddit\.com buyer threads|editorial comparison guides|category directories|category peers(?: & review directories)?|review directories|top\s+.+\s+category peer(?:\s*#\d+)?)$/i;
 
   const normalizeRivalKey = (label: string): string =>
     label
@@ -415,14 +426,13 @@ export function buildAgencyPitchPayload(params: {
   );
   const fallbackRaw = params.scanResults
     .filter((s) => s.fanoutTelemetryType === 'mock_fixture')
-    .flatMap((s) => s.competitorsMentioned);
+    .flatMap((s) => s.competitorsMentioned)
+    .filter(
+      (r) => r.trim().length > 0 && !GENERIC_RIVAL_PLACEHOLDER.test(r.trim())
+    );
 
   const candidateRivals =
-    specificLive.length > 0
-      ? specificLive
-      : liveRaw.length > 0
-        ? liveRaw
-        : fallbackRaw;
+    specificLive.length > 0 ? specificLive : fallbackRaw;
 
   const seenRivalKeys = new Set<string>();
   const competitorsWinning: string[] = [];
@@ -572,6 +582,16 @@ export function buildAgencyPitchPayload(params: {
       whyItMatters:
         'AI-referred visitors convert at 14.2%–15.9% vs. 1.76%–2.8% for traditional organic search, and AI usually names only 2–3 businesses per prompt.',
       howToFix: `Publish a structured "${params.brandName} vs. ${competitorsWinning[0]}" comparison table and place verified specs on cited review sources.`,
+    });
+  } else {
+    businessImpactItems.push({
+      badgeLabel: 'WIN BUYER SHORTLISTS',
+      severity: 'high_impact',
+      whatIsWrong: `AI engines did not cite ${hostDisplay} directly as a primary source on commercial buyer queries.`,
+      whyItMatters:
+        'AI-referred visitors convert at 14.2%–15.9% vs. 1.76%–2.8% for traditional organic search, and AI usually names only 2–3 businesses per prompt.',
+      howToFix:
+        'Publish a structured comparison page against your top 2 direct category competitors and verify Entity, FAQPage, and Offer JSON-LD.',
     });
   }
 
@@ -761,6 +781,9 @@ export async function runDomainReadinessScan(
   );
 
   const truthSheet = autoDraftBrandTruthSheet(probe, shopify);
+  const fixture = PATIENT_ZERO_DOMAINS.find((d) =>
+    matchesPublicHostname(d.domain_url, probe.domain.hostname)
+  );
   const prompts = generateDefaultPromptsForDomain(
     probe.domain,
     brandName,
@@ -768,7 +791,16 @@ export async function runDomainReadinessScan(
     shopify.isShopify
   );
 
-  const firstPrompt = prompts[0] ?? `${brandName} reviews and pricing`;
+  const useUnbrandedDiscovery =
+    env.providerMode === 'live' || !fixture;
+  const firstPrompt = useUnbrandedDiscovery
+    ? generateUnbrandedDiscoveryPrompt(
+        probe.domain,
+        brandName,
+        truthSheet.core_offering,
+        shopify.isShopify
+      )
+    : prompts[0] ?? `${brandName} reviews and pricing`;
   let teaserEngines: AiEngine[] = ['chatgpt'];
   if (env.providerMode === 'live') {
     const configuredLive: AiEngine[] = [];
@@ -779,10 +811,6 @@ export async function runDomainReadinessScan(
       teaserEngines = [configuredLive[0]!];
     }
   }
-
-  const fixture = PATIENT_ZERO_DOMAINS.find((d) =>
-    matchesPublicHostname(d.domain_url, probe.domain.hostname)
-  );
 
   const [initialTeaserScans, siteHealth] = await Promise.all([
     runMultiEnginePromptScan({
@@ -891,7 +919,18 @@ export async function runDomainReadinessScan(
       aiEngine: sample.aiEngine,
       brandMentioned: sample.brandMentioned,
       competitorsMentioned: sample.competitorsMentioned,
-      citedSourceUrlsBlurred: sample.citedSourceUrls.map(maskUrlForTeaser),
+      citedSourceUrlsBlurred: (() => {
+        const seenHosts = new Set<string>();
+        const deduped: string[] = [];
+        for (const rawUrl of sample.citedSourceUrls) {
+          const masked = maskUrlForTeaser(rawUrl);
+          const hostKey = masked.split('/••••••')[0]?.toLowerCase() ?? masked;
+          if (seenHosts.has(hostKey)) continue;
+          seenHosts.add(hostKey);
+          deduped.push(masked);
+        }
+        return deduped;
+      })(),
       hallucinationDetected: sample.hallucinationDetected,
       fanoutTelemetryType: sample.fanoutTelemetryType,
       decompiledFanoutQueries: sample.decompiledFanoutQueries.slice(0, 3),
