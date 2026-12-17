@@ -1,18 +1,30 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "verisource",
   "displayName": "VeriSource — AI Search & GEO Readiness",
   "version": "1.0.0",
-  "description": "Audit AI search visibility, detect brand hallucinations across ChatGPT, Gemini, and Perplexity, verify /llms.txt, /agents.md, and JSON-LD, and generate 9.5/10 CMS fix bundles via VeriSource's live Streamable HTTP MCP server.",
-  "author": {
-    "name": "Anchor DataWorks LLC",
-    "url": "https://verisource.dev"
-  },
-  "homepage": "https://verisource.dev",
-  "repository": "https://github.com/kulinichnick/verisource",
+  "description": "Audit AI search visibility across ChatGPT, Gemini, and Perplexity, verify /llms.txt, /agents.md, and JSON-LD, and generate 7-CMS GEO fix bundles.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Scan my public domain for AI search readiness, bot WAF blocks, and /llms.txt or /agents.md gaps",
-    "Check for AI brand hallucinations and citation gaps across ChatGPT, Gemini, and Perplexity",
-    "Generate a Critic-verified JSON-LD and Shopify or WordPress AI readiness fix bundle"
+    "Compare my domain head-to-head against a competitor across GPTBot WAF access and 3-pillar JSON-LD",
+    "Generate syntax-verified Organization, FAQPage, and Offer JSON-LD plus /llms.txt and /agents.md fixes"
+  ],
+  "author": {
+    "name": "Anchor DataWorks LLC",
+    "email": "nick@verisource.dev",
+    "url": "https://verisource.dev"
+  },
+  "homepage": "https://verisource.dev/mcp-guide",
+  "repository": "https://github.com/kulinichnick/verisource",
+  "license": "MIT",
+  "keywords": [
+    "geo",
+    "seo",
+    "ai-search",
+    "json-ld",
+    "llms-txt",
+    "agents-md",
+    "shopify"
   ]
 }

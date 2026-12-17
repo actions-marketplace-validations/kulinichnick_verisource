@@ -2600,9 +2600,10 @@
       "caseStudyClientDomain": "liraclinical.com",
       "caseStudyClientName": "Lira Clinical",
       "liveCaseStudyUrl": "https://arcticgrey.com/pages/case-study-lira-clinical",
-      "status": "audited",
+      "status": "sent",
       "auditedAt": "2026-11-30T23:33:13.420Z",
-      "auditSlug": "liraclinical-com-2fkq"
+      "auditSlug": "liraclinical-com-2fkq",
+      "notes": "Verified human open recorded by Verisource Watchdog on 2026-12-08T09:27:43Z; 2-sentence Gmail follow-up draft r-737360488945285875 staged 2026-12-17."
     }
   ]
 }

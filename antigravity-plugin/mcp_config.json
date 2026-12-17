@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "verisource-geo": {
-      "serverUrl": "https://mcp.verisource.dev/mcp"
+      "url": "https://mcp.verisource.dev/mcp"
     }
   }
 }

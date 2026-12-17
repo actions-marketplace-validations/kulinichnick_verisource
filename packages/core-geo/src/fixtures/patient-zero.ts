@@ -369,6 +369,6 @@ export const PATIENT_ZERO_PITCH_REPORT: AgencyPitchReportRow = {
     ],
   },
   views_count: 4,
-  expires_at: '2026-12-13T12:00:00.000Z',
+  expires_at: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString(),
   created_at: '2026-11-13T09:55:00.000Z',
 };

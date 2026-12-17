@@ -22,6 +22,6 @@ Before presenting any UI, copy, or generated customer text as finished, grade it
 
 ## 4. Mandatory 2026 Technical Standards
 * **MCP Server:** Use the official MCP TypeScript SDK v2 (`@modelcontextprotocol/server`) with Cloudflare's `createMcpHandler` serving **stateless Streamable HTTP** at the `/mcp` route. Do NOT use deprecated HTTP+SSE (`/sse`) transports.
-* **MCP Authentication & Billing:** Use Cloudflare `workers-oauth-provider` / Zuplo MCP Gateway + Stripe webhooks to gate free preview tools vs. paid subscriber tools.
+* **MCP Authentication & Billing:** Gate free preview vs. paid subscriber tools via OAuth 2.1 (`https://antigravity.google/oauth-callback`, `https://antigravity.google.com/oauth/callback`, Claude, ChatGPT) + SHA-256 `vs_live_` keys; keep `/audit/[slug]` fixture `expires_at` rolling (`+90d`) so CI/prospect briefs never 404.
 * **Browser Extension:** Use **WXT** (Vite-based Manifest V3 framework) with `sidePanel` and `activeTab` permissions only.
 * **Skills Architecture:** Store reusable agent workflows under `.agents/skills/<skill-name>/SKILL.md` with standard YAML frontmatter (`name` and `description`). Do NOT use the deprecated `.agents/workflows/` directory.

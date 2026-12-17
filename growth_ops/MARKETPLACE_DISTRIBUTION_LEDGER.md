@@ -1,6 +1,6 @@
 # MARKETPLACE_DISTRIBUTION_LEDGER.md — Zero-CAC High-DR Shelf & Directory Tracker
 
-**Updated:** `2026-12-03` · **Domain:** `https://verisource.dev` · **MCP:** `https://mcp.verisource.dev/mcp` · **OAuth 2.1:** `https://mcp.verisource.dev/oauth/mcp`
+**Updated:** `2026-12-17` · **Domain:** `https://verisource.dev` · **MCP:** `https://mcp.verisource.dev/mcp` · **OAuth 2.1:** `https://mcp.verisource.dev/oauth/mcp`
 
 > **Why this file matters:** Your `550` `/report/[domain]` pages and `175` `/vs/[matchup]` pages need high-authority (`DR 70–95`) external citations and native buyer shelves to rank on Google and get recommended by ChatGPT, Perplexity, and Gemini. Complete each `READY` shelf once; it compounds organically 24/7.
 
@@ -10,6 +10,7 @@
 
 | # | Platform / Shelf | Current Status | Asset Already Built | 1-Click Publish Action |
 | :--- | :--- | :--- | :--- | :--- |
+| **0** | **Google Antigravity Partner Marketplace** | `VALIDATED (--strict EXIT 0 · 2026-12-17)` | `antigravity-plugin/` (`$schema` v1, 145-char description, `assets/logo.svg`, `verisource-geo-audit` skill, `https://mcp.verisource.dev/mcp`, + Local/Remote Agents OAuth 2.1 callbacks allowlisted in `oauth.ts`) | Submit Partner Intake Form at https://forms.gle/2EX5RFYPoJe1UgxR9 (`antigravity-plugins-partners/plugin/verisource`). |
 | **1** | **GitHub Actions Marketplace** | `LIVE (v1.0.0 · CRONS GREEN #45329309348)` | Published live at https://github.com/marketplace/actions/verisource-ai-search-site-health-gate (`HTTP 200`, `Code quality` + `Deployment`, release `v1.0.0`) + `autonomous-growth-ops.yml` Daily & Weekly lanes verified `completed/success` (`#45329309348`). | 24/7 cloud crons (`0 */6 * * *`, `0 13 * * *`, `0 14 * * 1`) active and green. |
 | **2** | **Official MCP Registry** | `LIVE` | `dev.verisource/mcp@1.0.0` + Ed25519 proof | Verified live on `registry.modelcontextprotocol.io`. |
 | **3** | **Glama MCP Directory** | `SUBMITTED` | Hosted Streamable HTTP `/mcp` | Verify badge & description stay synced with `OAuth 2.1` (`/oauth/mcp`). |
@@ -18,7 +19,7 @@
 | **6** | **Anthropic Claude Connectors Directory** | `READY (OAUTH 2.1 LIVE)` | RFC 8414 + RFC 7591 DCR + PKCE `S256` live at `https://mcp.verisource.dev/oauth/mcp` | Submit via Claude developer/partner portal for native placement inside Claude Web & Desktop. |
 | **7** | **Smithery / PulseMCP / MCP.so** | `ARCHIVED / SKIPPED (2026-11-19)` | Live browser verified `2026-11-19`: Smithery shut down Oct 31, 2026; PulseMCP submissions paused; MCP.so requires `$39` paid fee for remote servers. | Skip `$39` paid fee; monitor PulseMCP reopen only. |
 | **8** | **`punkpeye/awesome-remote-mcp-servers`** | `PR #5315 GLAMA BADGE ADDED (2026-11-30)` | Added Glama score badge (`https://glama.ai/mcp/connectors/dev.verisource/mcp/badges/score.svg`) + listing link to `README.md` and `/mcp-guide` per maintainer Frank Fiegel's priority-merge comment (`#5315`). | Note Glama backlink in PR `#5315` description/comment after pushing `main`. |
-| **8b** | **`jaw9c/awesome-remote-mcp-servers` (`remote-mcp.com`)** | `PR #2575 OPEN (2026-11-20)` | Opened https://github.com/jaw9c/awesome-remote-mcp-servers/pull/2575 (`SEO & AI Search`, directly below `Vercel`, `Open / OAuth2.1 / API Key`). | Waiting on maintainer merge (`mergeable: true`). |
+| **8b** | **`jaw9c/awesome-remote-mcp-servers` (`remote-mcp.com`)** | `CLOSED BY MAINTAINER (2026-12-16)` | https://github.com/jaw9c/awesome-remote-mcp-servers/pull/2575 closed Dec 16 (`TensorBlock`, Official MCP Registry, Cursor Directory & DevHunt remain live). | Focus on Antigravity Partner Marketplace + Anthropic Connectors. |
 | **8c** | **`thedaviddias/llms-txt-hub` (`llmstxthub.com`)** | `PR #2570 FAST-LANE GREEN (2026-11-20)` | Opened & aligned https://github.com/thedaviddias/llms-txt-hub/pull/2570 (`feat(community): add Verisource`, `702c9b9`): `Intake` `success`, `CodeRabbit` `success`, `Auto-merge` `success`, `classifyLlmsTextBody` `high_confidence`, `assessEditorialPolicy` `auto_publish`. | Auto-merges as soon as maintainer approves 1st-time contributor `PR Review` run. |
 | **8d** | **`TensorBlock/awesome-mcp-servers` (`tensorblock.co/mcp`)** | `MERGED INTO MAIN (2026-11-20)` | Merged https://github.com/TensorBlock/awesome-mcp-servers/pull/6464 (`docs/marketing-sales--crm.md`, live profile `https://tensorblock.co/mcp/servers/github-kulinichnick-verisource-1c221be4`). | Live! Zero further action needed. |
 | **8e** | **`YuzeHao2023/Awesome-MCP-Servers`** | `PR #951 OPEN (2026-11-20)` | Opened https://github.com/YuzeHao2023/Awesome-MCP-Servers/pull/951 (`Category: Marketing`, `https://mcp.verisource.dev/mcp`). | Waiting on maintainer merge (`1,093★`). |
