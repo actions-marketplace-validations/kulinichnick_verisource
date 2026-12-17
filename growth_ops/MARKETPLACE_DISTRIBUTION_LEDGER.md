@@ -10,7 +10,7 @@
 
 | # | Platform / Shelf | Current Status | Asset Already Built | 1-Click Publish Action |
 | :--- | :--- | :--- | :--- | :--- |
-| **0** | **Google Antigravity Partner Marketplace** | `VALIDATED (--strict EXIT 0 · 2026-12-17)` | `antigravity-plugin/` (`$schema` v1, 145-char description, `assets/logo.svg`, `verisource-geo-audit` skill, `https://mcp.verisource.dev/mcp`, + Local/Remote Agents OAuth 2.1 callbacks allowlisted in `oauth.ts`) | Submit Partner Intake Form at https://forms.gle/2EX5RFYPoJe1UgxR9 (`antigravity-plugins-partners/plugin/verisource`). |
+| **0** | **Google Antigravity Partner Marketplace** | `SUBMITTED (FREE $0 · 2026-12-17)` | `antigravity-plugin/` (`verisource@1.0.0`, `$schema` v1, `--strict` `EXIT 0`, `https://mcp.verisource.dev/mcp` + `verisource-geo-audit` skill, submitted under `Anchor DataWorks LLC` / `nick@verisource.dev`) | Watch `nick@verisource.dev` for Google Antigravity Marketplace review confirmation (`antigravity-plugins-partners/plugin/verisource`). |
 | **1** | **GitHub Actions Marketplace** | `LIVE (v1.0.0 · CRONS GREEN #45329309348)` | Published live at https://github.com/marketplace/actions/verisource-ai-search-site-health-gate (`HTTP 200`, `Code quality` + `Deployment`, release `v1.0.0`) + `autonomous-growth-ops.yml` Daily & Weekly lanes verified `completed/success` (`#45329309348`). | 24/7 cloud crons (`0 */6 * * *`, `0 13 * * *`, `0 14 * * 1`) active and green. |
 | **2** | **Official MCP Registry** | `LIVE` | `dev.verisource/mcp@1.0.0` + Ed25519 proof | Verified live on `registry.modelcontextprotocol.io`. |
 | **3** | **Glama MCP Directory** | `SUBMITTED` | Hosted Streamable HTTP `/mcp` | Verify badge & description stay synced with `OAuth 2.1` (`/oauth/mcp`). |

@@ -6,7 +6,7 @@
 - **Web App:** `https://verisource.dev` (Vercel Next.js + Supabase RLS + Stripe billing + 25% recurring Partner Engine; `115/115` E2E & `>= 9.5/10` Quality Gate green; all `178` `/audit/[slug]` briefs extended through `2027-06-30`)
 - **Streamable HTTP MCP Server:** `https://mcp.verisource.dev/mcp` & OAuth 2.1 `https://mcp.verisource.dev/oauth/mcp` (Cloudflare Worker `@modelcontextprotocol/server` v2.4, allowlisted for Google Antigravity Local & Remote Agents + Claude + ChatGPT, Official MCP Registry `dev.verisource/mcp@1.0.0` + Glama)
 - **Workspace Root:** `C:\Antigravity\VeriSource\verisource-monorepo` (`pnpm` `9.15.0` installed natively)
-- **Official Antigravity Plugin Bundle:** `antigravity-plugin/` (`agy plugin validate --strict` `EXIT 0`, `$schema` v1, 145-char Marketplace summary, 5-tool README & `verisource-geo-audit` skill)
+- **Official Antigravity Plugin Bundle:** `antigravity-plugin/` (`agy plugin validate --strict` `EXIT 0`, **SUBMITTED `2026-12-17`** to the Google Antigravity Partner Marketplace under `Anchor DataWorks LLC`)
 
 ## Locked Architectural & Distribution Invariants
 1. **Product Surface Feature Freeze (`M120+`):** Core product, CLI, `/mcp` (5 tools), homepage, and 3-Tab Console are **100% feature-complete**. Focus `100%` on outbound GTM, warm deal closing (`9` non-internal signups / `8` B2B & active organic signups + `37` opened briefs + Watchdog human-open leads), programmatic `/reports` & `/vs/[matchup]` SEO rows, and Antigravity Marketplace distribution.
