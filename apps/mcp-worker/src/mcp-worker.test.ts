@@ -829,6 +829,8 @@ test('M134 OAuth 2.1 + Dynamic Client Registration (RFC 7591) + PKCE S256 + RFC 
       body: JSON.stringify({
         client_name: 'Claude Web Connector',
         redirect_uris: [
+          'https://antigravity.google/oauth-callback',
+          'https://antigravity.google.com/oauth/callback',
           'https://claude.ai/api/mcp/auth_callback',
           'https://chatgpt.com/connector_platform_oauth_redirect',
         ],

@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "path": "~/.gemini/skill-library/marketingskills",
+      "include_only": [
+        "cold-email",
+        "cro",
+        "copywriting",
+        "pricing",
+        "ai-seo",
+        "programmatic-seo",
+        "directory-submissions",
+        "co-marketing",
+        "churn-prevention"
+      ]
+    }
+  ]
+}

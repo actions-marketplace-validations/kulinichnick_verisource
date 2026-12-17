@@ -35,6 +35,8 @@ export interface SignedSessionHandoffClaims {
 }
 
 const EXACT_ALLOWED_REDIRECT_URIS = new Set([
+  'https://antigravity.google/oauth-callback',
+  'https://antigravity.google.com/oauth/callback',
   'https://claude.ai/api/mcp/auth_callback',
   'https://claude.com/api/mcp/auth_callback',
   'https://chatgpt.com/connector_platform_oauth_redirect',
@@ -56,7 +58,7 @@ export function isAllowedMcpOAuthRedirectUri(rawUri: string): boolean {
 
   // Approved desktop IDE deep-link schemes
   if (
-    /^(?:cursor|vscode|vscode-insiders|claude|windsurf):\/\/[A-Za-z0-9._~:/?[\]@!$&'()*+,;=%-]+$/.test(
+    /^(?:cursor|vscode|vscode-insiders|claude|windsurf|antigravity):\/\/[A-Za-z0-9._~:/?[\]@!$&'()*+,;=%-]+$/.test(
       uri
     )
   ) {
@@ -261,7 +263,9 @@ export function shouldTriggerOAuthChallengeOnRootMcp(request: Request): boolean 
   if (
     origin === 'https://claude.ai' ||
     origin === 'https://claude.com' ||
-    origin === 'https://chatgpt.com'
+    origin === 'https://chatgpt.com' ||
+    origin === 'https://antigravity.google' ||
+    origin === 'https://antigravity.google.com'
   ) {
     return true;
   }
