@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2026-12-10T20:43:43.248Z",
+  "updatedAt": "2026-12-11T18:43:41.315Z",
   "batchSizeDefault": 2,
   "agencies": [
     {
@@ -10,7 +10,7 @@
       "contactName": "Dan Sheard",
       "contactRole": "Founder & CEO",
       "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Dan%20Sheard%20Velstar",
-      "publicContactChannel": "hello@velstar.co.uk",
+      "publicContactChannel": "dan@velstar.co.uk",
       "caseStudyClientDomain": "avon.uk.com",
       "caseStudyClientName": "Avon UK",
       "auditSlug": "avon-uk-com-wrtj",
@@ -23,7 +23,8 @@
       ],
       "followUpDueDate": "2026-11-21",
       "warmFollowUpSentAt": "2026-11-18T21:24:25.071Z",
-      "warmResendMessageId": "01a1f08b-f304-7828-a8a0-e022040ecc57"
+      "warmResendMessageId": "01a1f08b-f304-7828-a8a0-e022040ecc57",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/dansheard/"
     },
     {
       "agencyName": "Edgar Allan",
@@ -2068,9 +2069,16 @@
       "caseStudyClientDomain": "careatc.com",
       "caseStudyClientName": "CareATC",
       "liveCaseStudyUrl": "https://www.smartbugmedia.com/work/design-portfolio/web-designs/careatc",
-      "status": "audited",
+      "status": "bounced",
       "auditedAt": "2026-11-30T21:38:55.297Z",
-      "auditSlug": "careatc-com-9pjj"
+      "auditSlug": "careatc-com-9pjj",
+      "emailSentAt": "2026-12-11T17:39:33.752Z",
+      "gmailMessageId": "1a2662fec822b512",
+      "channelsSent": [
+        "email_gmail_zero_link"
+      ],
+      "bounceReason": "550 5.1.1 NoSuchUser (route to LinkedIn DM only)",
+      "bouncedAt": "2026-12-11T17:42:32.689Z"
     },
     {
       "agencyName": "Rankings.io",
@@ -2168,9 +2176,15 @@
       "caseStudyClientDomain": "partnertele.com",
       "caseStudyClientName": "PartnerTele",
       "liveCaseStudyUrl": "https://delante.co/clients/partnertele-seo-case-study-italy/",
-      "status": "audited",
+      "status": "bounced",
       "auditedAt": "2026-11-30T22:02:16.062Z",
-      "auditSlug": "partnertele-com-i5ph"
+      "auditSlug": "partnertele-com-i5ph",
+      "emailSentAt": "2026-12-11T18:39:48.427Z",
+      "channelsSent": [
+        "email_gmail_zero_link"
+      ],
+      "bounceReason": "550 5.1.1 NoSuchUser",
+      "bouncedAt": "2026-12-11T18:43:41.315Z"
     },
     {
       "agencyName": "Builtvisible",
@@ -2213,9 +2227,14 @@
       "caseStudyClientDomain": "whitemountainknives.com",
       "caseStudyClientName": "White Mountain Knives",
       "liveCaseStudyUrl": "https://www.1digitalagency.com/case-study/",
-      "status": "audited",
+      "status": "sent",
       "auditedAt": "2026-11-30T21:57:34.594Z",
-      "auditSlug": "whitemountainknives-com-25hf"
+      "auditSlug": "whitemountainknives-com-25hf",
+      "emailSentAt": "2026-12-11T17:39:33.752Z",
+      "gmailMessageId": "1a2662fefa96c693",
+      "channelsSent": [
+        "email_gmail_zero_link"
+      ]
     },
     {
       "agencyName": "Logical Position",
@@ -2273,9 +2292,16 @@
       "caseStudyClientDomain": "furl.co.uk",
       "caseStudyClientName": "Furl",
       "liveCaseStudyUrl": "https://www.clickslice.co.uk/case-studies/furl-aeo/",
-      "status": "audited",
+      "status": "bounced",
       "auditedAt": "2026-11-30T23:30:06.531Z",
-      "auditSlug": "furl-co-uk-6ohh"
+      "auditSlug": "furl-co-uk-6ohh",
+      "emailSentAt": "2026-12-11T17:39:33.752Z",
+      "gmailMessageId": "1a2662fe830f1243",
+      "channelsSent": [
+        "email_gmail_zero_link"
+      ],
+      "bounceReason": "550 5.1.1 NoSuchUser (route to LinkedIn DM only)",
+      "bouncedAt": "2026-12-11T17:42:32.689Z"
     },
     {
       "agencyName": "StudioHawk",
@@ -2363,9 +2389,13 @@
       "caseStudyClientDomain": "thecornishcompany.com",
       "caseStudyClientName": "The Cornish Company",
       "liveCaseStudyUrl": "https://www.impressiondigital.com/our-work/the-cornish-company-pr/",
-      "status": "audited",
+      "status": "sent",
       "auditedAt": "2026-11-30T23:30:06.531Z",
-      "auditSlug": "thecornishcompany-com-lk5q"
+      "auditSlug": "thecornishcompany-com-lk5q",
+      "emailSentAt": "2026-12-11T18:39:48.427Z",
+      "channelsSent": [
+        "email_gmail_zero_link"
+      ]
     },
     {
       "agencyName": "Candour",
@@ -2408,9 +2438,13 @@
       "caseStudyClientDomain": "supplementhub.co.uk",
       "caseStudyClientName": "Supplement Hub",
       "liveCaseStudyUrl": "https://www.evoluted.net/our-work/supplement-hub",
-      "status": "audited",
+      "status": "sent",
       "auditedAt": "2026-11-30T23:30:52.644Z",
-      "auditSlug": "supplementhub-co-uk-ktpd"
+      "auditSlug": "supplementhub-co-uk-ktpd",
+      "emailSentAt": "2026-12-11T18:39:48.427Z",
+      "channelsSent": [
+        "email_gmail_zero_link"
+      ]
     },
     {
       "agencyName": "Blend Commerce",
@@ -2419,13 +2453,17 @@
       "contactName": "Adam Pearce",
       "contactRole": "Co-Founder & CEO",
       "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Adam%20Pearce%20Blend%20Commerce",
-      "publicContactChannel": "adam@blendcommerce.com",
+      "publicContactChannel": "peter@blendcommerce.com",
       "caseStudyClientDomain": "sixbrothersbeef.com",
       "caseStudyClientName": "Six Brothers Beef",
       "liveCaseStudyUrl": "https://blendcommerce.com/blogs/our-work/six-brothers-beef-6-month-shopify-cro-case-study",
-      "status": "audited",
+      "status": "sent",
       "auditedAt": "2026-11-30T23:32:38.260Z",
-      "auditSlug": "sixbrothersbeef-com-6lu5"
+      "auditSlug": "sixbrothersbeef-com-6lu5",
+      "emailSentAt": "2026-12-11T18:39:48.427Z",
+      "channelsSent": [
+        "email_gmail_zero_link"
+      ]
     },
     {
       "agencyName": "Fuel Made",
@@ -2543,9 +2581,13 @@
       "caseStudyClientDomain": "bafflehaus.com",
       "caseStudyClientName": "Baffle Haus",
       "liveCaseStudyUrl": "https://www.cake.agency/case-studies/baffle-haus-shopify-migration",
-      "status": "audited",
+      "status": "sent",
       "auditedAt": "2026-11-30T23:33:13.420Z",
-      "auditSlug": "bafflehaus-com-112f"
+      "auditSlug": "bafflehaus-com-112f",
+      "emailSentAt": "2026-12-11T18:39:48.427Z",
+      "channelsSent": [
+        "email_gmail_zero_link"
+      ]
     },
     {
       "agencyName": "Arctic Grey",

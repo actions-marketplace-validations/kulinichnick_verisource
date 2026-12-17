@@ -1,0 +1,18 @@
+{
+  "name": "verisource",
+  "displayName": "VeriSource — AI Search & GEO Readiness",
+  "version": "1.0.0",
+  "description": "Audit AI search visibility, detect brand hallucinations across ChatGPT, Gemini, and Perplexity, verify /llms.txt, /agents.md, and JSON-LD, and generate 9.5/10 CMS fix bundles via VeriSource's live Streamable HTTP MCP server.",
+  "author": {
+    "name": "Anchor DataWorks LLC",
+    "url": "https://verisource.dev"
+  },
+  "homepage": "https://verisource.dev",
+  "repository": "https://github.com/kulinichnick/verisource",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Scan my public domain for AI search readiness, bot WAF blocks, and /llms.txt or /agents.md gaps",
+    "Check for AI brand hallucinations and citation gaps across ChatGPT, Gemini, and Perplexity",
+    "Generate a Critic-verified JSON-LD and Shopify or WordPress AI readiness fix bundle"
+  ]
+}
